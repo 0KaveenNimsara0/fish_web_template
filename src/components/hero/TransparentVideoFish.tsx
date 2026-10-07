@@ -59,29 +59,48 @@ export const TransparentVideoFish: React.FC<TransparentVideoFishProps> = ({
       precision mediump float;
       uniform sampler2D u_image;
       varying vec2 v_tex;
+
+      float getBg(vec4 c) {
+        float maxC = max(c.r, max(c.g, c.b));
+        float minC = min(c.r, min(c.g, c.b));
+        float sat = maxC > 0.0 ? (maxC - minC) / maxC : 0.0;
+        // Key out the neutral checkerboard (grey squares minC ~0.86, sat < 0.05)
+        float b = smoothstep(0.74, 0.84, minC);
+        float s = smoothstep(0.09, 0.03, sat);
+        return b * s;
+      }
+
       void main() {
+        vec2 texel = vec2(1.0 / 1280.0, 1.0 / 720.0);
         vec4 col = texture2D(u_image, v_tex);
+
+        // 5-point multi-sample cross filter: eliminates single-pixel jitter and edge breaking
+        float bgCenter = getBg(col);
+        float bgLeft   = getBg(texture2D(u_image, v_tex + vec2(-texel.x * 1.25, 0.0)));
+        float bgRight  = getBg(texture2D(u_image, v_tex + vec2( texel.x * 1.25, 0.0)));
+        float bgUp     = getBg(texture2D(u_image, v_tex + vec2(0.0, -texel.y * 1.25)));
+        float bgDown   = getBg(texture2D(u_image, v_tex + vec2(0.0,  texel.y * 1.25)));
+
+        float smoothBg = (bgCenter * 4.0 + bgLeft + bgRight + bgUp + bgDown) / 8.0;
+        float alpha = clamp(1.0 - smoothBg, 0.0, 1.0);
+
+        // De-fringe: smoothly blend neutral white edge contamination into deep ocean tone
+        float edge = smoothstep(0.0, 0.4, alpha) * (1.0 - smoothstep(0.75, 1.0, alpha));
         float maxC = max(col.r, max(col.g, col.b));
         float minC = min(col.r, min(col.g, col.b));
         float sat = maxC > 0.0 ? (maxC - minC) / maxC : 0.0;
 
-        // Elliptical falloff from center to eliminate any possible outer canvas/video edge borders
-        vec2 centerOffset = v_tex - vec2(0.5, 0.5);
-        float dist = length(centerOffset * vec2(1.0, 1.3));
-        float vignette = smoothstep(0.46, 0.38, dist);
+        float neutral = 1.0 - smoothstep(0.02, 0.08, sat);
+        vec3 oceanTone = col.rgb * vec3(0.35, 0.55, 0.65);
+        vec3 finalColor = mix(col.rgb, oceanTone, (neutral * 0.70) + (edge * neutral * 0.40));
 
-        // Key out bright neutral checkerboard / background pixels
-        float alpha = 1.0;
-        if (minC > 0.70 && sat < 0.16) {
-          alpha = 0.0;
-        } else if (minC > 0.60 && sat < 0.22) {
-          alpha = smoothstep(0.70, 0.60, minC);
-        }
-
-        alpha *= vignette;
+        // Clean outer margins
+        float edgeX = smoothstep(0.0, 0.02, v_tex.x) * smoothstep(1.0, 0.98, v_tex.x);
+        float edgeY = smoothstep(0.0, 0.02, v_tex.y) * smoothstep(1.0, 0.98, v_tex.y);
+        alpha *= edgeX * edgeY;
 
         // Output premultiplied alpha for clean compositing
-        gl_FragColor = vec4(col.rgb * alpha, alpha);
+        gl_FragColor = vec4(finalColor * alpha, alpha);
       }
     `;
 

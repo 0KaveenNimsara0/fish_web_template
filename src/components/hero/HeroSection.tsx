@@ -135,7 +135,7 @@ export const HeroSection: React.FC = () => {
             <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
               <div
                 ref={fishContainerRef}
-                className="relative w-full max-w-[460px] sm:max-w-[540px] lg:max-w-none lg:w-[780px] xl:w-[850px] lg:absolute lg:-right-16 lg:-top-52 lg:translate-y-0 pointer-events-none -mt-6 sm:-mt-8 lg:mt-0"
+                className="relative w-full max-w-[460px] sm:max-w-[540px] lg:max-w-none lg:w-[700px] xl:w-[800px] 2xl:w-[860px] lg:absolute lg:right-0 xl:-right-8 2xl:-right-16 lg:-top-52 lg:translate-y-0 pointer-events-none -mt-6 sm:-mt-8 lg:mt-0"
               >
                 {/* Soft ambient cyan glow behind fish (no red) */}
                 <div
