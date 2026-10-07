@@ -9,7 +9,7 @@ export const experiencesList: OceanExperience[] = [
     difficulty: 'Beginner',
     location: 'Protected Atoll Marine Reserve',
     depthRange: '1 – 5 meters',
-    image: '/assets/images/reef-snorkeling.jpg',
+    image: '/assets/images/coral-snorkeling.jpg',
     overview: 'An accessible, sunlit marine safari through shallow coral gardens. Led by marine naturalists, you will observe anemone colonies, grazing schools of surgeonfish, and harmless blacktip reef sharks resting over white sand channels.',
     highlights: [
       'Encounters with clownfishes, butterflyfishes, and sea turtles',
