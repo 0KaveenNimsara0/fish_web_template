@@ -2,10 +2,13 @@
   "name": "fish-sell-frontend",
   "private": true,
   "version": "0.0.0",
+  "homepage": "https://0kaveennimsara0.github.io/fish_frontend",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -24,6 +27,7 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "autoprefixer": "^10.6.1",
+    "gh-pages": "^6.3.0",
     "oxlint": "^1.81.0",
     "playwright": "^1.63.0",
     "postcss": "^8.5.29",

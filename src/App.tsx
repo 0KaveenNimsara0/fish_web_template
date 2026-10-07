@@ -17,7 +17,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 export function App() {
   return (
     <FavoritesProvider>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <ScrollToTopOnNavigate />
         <div className="relative min-h-screen flex flex-col bg-[#02090D] text-[#F5FAFC] selection:bg-[#64D8E5]/30 selection:text-white">
           {/* Layered oceanic backdrop */}

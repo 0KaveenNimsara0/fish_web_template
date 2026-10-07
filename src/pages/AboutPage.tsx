@@ -84,7 +84,7 @@ export const AboutPage: React.FC = () => {
         {/* Visually Rich Underwater Scenery Card */}
         <div className="lg:col-span-5 relative rounded-3xl overflow-hidden border border-[#0B5363]/70 bg-[#071C25] min-h-[380px] flex flex-col justify-end p-8">
           <img
-            src="/assets/images/ocean-depths.jpg"
+            src={`${import.meta.env.BASE_URL}assets/images/ocean-depths.jpg`}
             alt="Deep oceanic abyss rays"
             className="absolute inset-0 w-full h-full object-cover filter brightness-75 contrast-110"
             loading="lazy"

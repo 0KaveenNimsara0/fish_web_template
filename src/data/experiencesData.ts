@@ -1,5 +1,7 @@
 import type { OceanExperience } from '../types/species';
 
+const BASE = import.meta.env.BASE_URL;
+
 export const experiencesList: OceanExperience[] = [
   {
     id: 'exp-reef-snorkeling',
@@ -9,7 +11,7 @@ export const experiencesList: OceanExperience[] = [
     difficulty: 'Beginner',
     location: 'Protected Atoll Marine Reserve',
     depthRange: '1 – 5 meters',
-    image: '/assets/images/coral-snorkeling.jpg',
+    image: `${BASE}assets/images/coral-snorkeling.jpg`,
     overview: 'An accessible, sunlit marine safari through shallow coral gardens. Led by marine naturalists, you will observe anemone colonies, grazing schools of surgeonfish, and harmless blacktip reef sharks resting over white sand channels.',
     highlights: [
       'Encounters with clownfishes, butterflyfishes, and sea turtles',
@@ -32,7 +34,7 @@ export const experiencesList: OceanExperience[] = [
     difficulty: 'Intermediate',
     location: 'Outer Seamount Pinnacles',
     depthRange: '18 – 30 meters',
-    image: '/assets/images/guided-diving.jpg',
+    image: `${BASE}assets/images/guided-diving.jpg`,
     overview: 'Journey out to oceanic seamounts where nutrient-rich upwellings attract pelagic megafauna. Glide alongside majestic giant manta rays, schooling barracudas, and wandering whale sharks patrolling open currents.',
     highlights: [
       'Stationary observation at natural pelagic cleaning stations',
@@ -55,7 +57,7 @@ export const experiencesList: OceanExperience[] = [
     difficulty: 'All Ages',
     location: 'AQUORA Marine Biology Research Center',
     depthRange: 'Surface Lab & Glass Observatories',
-    image: '/assets/images/aquarium-discovery.jpg',
+    image: `${BASE}assets/images/aquarium-discovery.jpg`,
     overview: 'Step behind closed laboratory doors to witness active coral micro-fragmentation experiments, seahorse breeding nurseries, and veterinary rehabilitation tanks. Ideal for families and curious minds wanting to understand ocean stewardship.',
     highlights: [
       'Hands-on microscopic inspection of live coral polyp larvae',
@@ -77,7 +79,7 @@ export const experiencesList: OceanExperience[] = [
     difficulty: 'Intermediate',
     location: 'Sunken Lagoon & Pinnacle Flats',
     depthRange: '3 – 15 meters',
-    image: '/assets/images/marine-photography.jpg',
+    image: `${BASE}assets/images/marine-photography.jpg`,
     overview: 'Crafted for photographers eager to capture the subtle poetry of light beneath the sea. Learn how to work with underwater strobes, backscatter reduction, wide-angle silhouettes, and macro portraits of cryptic reef species.',
     highlights: [
       'Private 1-on-1 critique and compositional guidance from a published marine photographer',

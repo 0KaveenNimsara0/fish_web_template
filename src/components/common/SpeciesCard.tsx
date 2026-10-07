@@ -31,7 +31,7 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({ species }) => {
           loading="lazy"
           onError={(e) => {
             // fallback gracefully to a solid marine preview if any network issue
-            (e.target as HTMLImageElement).src = '/assets/fish/hero-betta.png';
+            (e.target as HTMLImageElement).src = `${import.meta.env.BASE_URL}assets/fish/hero-betta.png`;
           }}
         />
 
