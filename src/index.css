@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-deep: #02090D;
+    --surface-dark: #071C25;
+    --ocean-teal: #0B5363;
+    --cyan-accent: #64D8E5;
+    --coral-accent: #F35B83;
+    --text-main: #F5FAFC;
+    --text-muted: #A7BDC6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #02090D;
+    color: #F5FAFC;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #02090D;
+    color: #F5FAFC;
+    overflow-x: hidden;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(100, 216, 229, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #02090D;
+}
+::-webkit-scrollbar-thumb {
+  background: #0B5363;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64D8E5;
+}
+
+/* Underwater ambient animation classes */
+@keyframes underwaterDrift {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.2deg);
+  }
+}
+
+@keyframes slowCaustic {
+  0% {
+    opacity: 0.15;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.08) translate(-10px, 15px);
+  }
+  100% {
+    opacity: 0.15;
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(100%) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-underwater-drift {
+  animation: underwaterDrift 7s ease-in-out infinite;
+}
+
+.animate-caustic {
+  animation: slowCaustic 12s ease-in-out infinite;
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 4s ease-in-out infinite;
+}
