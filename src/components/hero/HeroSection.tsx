@@ -149,7 +149,6 @@ export const HeroSection: React.FC = () => {
                 <div className="animate-underwater-drift">
                   <TransparentVideoFish
                     videoSrc={activeSlide.video || `${import.meta.env.BASE_URL}assets/fish/betta.mp4`}
-                    posterSrc={activeSlide.image}
                     alt={`${activeSlide.speciesName} specimen swimming`}
                     className="w-full h-auto object-contain"
                   />

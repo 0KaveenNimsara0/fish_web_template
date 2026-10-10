@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 interface TransparentVideoFishProps {
   videoSrc: string;
-  posterSrc: string;
+  posterSrc?: string;
   alt: string;
   isPlaying?: boolean;
   className?: string;
@@ -32,6 +32,7 @@ export const TransparentVideoFish: React.FC<TransparentVideoFishProps> = ({
     video.loop = true;
     video.playsInline = true;
     video.autoplay = true;
+    video.preload = 'auto';
     videoRef.current = video;
 
     const gl = canvas.getContext('webgl', {
@@ -218,6 +219,7 @@ export const TransparentVideoFish: React.FC<TransparentVideoFishProps> = ({
   }, [isPlaying]);
 
   if (webGlFailed) {
+    if (!posterSrc) return null;
     return (
       <img
         src={posterSrc}
@@ -230,22 +232,13 @@ export const TransparentVideoFish: React.FC<TransparentVideoFishProps> = ({
 
   return (
     <div className="relative w-full h-auto">
-      {/* Poster image shown while video texture buffers */}
-      {!isReady && (
-        <img
-          src={posterSrc}
-          alt={alt}
-          className={className}
-          loading="eager"
-        />
-      )}
       <canvas
         ref={canvasRef}
         width={1280}
         height={720}
         role="img"
         aria-label={alt}
-        className={`${className} ${isReady ? 'block' : 'hidden'}`}
+        className={`${className} transition-opacity duration-500 ease-out ${isReady ? 'opacity-100' : 'opacity-0'}`}
       />
     </div>
   );
