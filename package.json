@@ -2,7 +2,7 @@
   "name": "fish-sell-frontend",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://0kaveennimsara0.github.io/fish_frontend",
+  "homepage": "https://0kaveennimsara0.github.io/fish_web_template",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/fish_frontend/',
+  base: '/fish_web_template/',
   plugins: [
     react(),
     tailwindcss(),
